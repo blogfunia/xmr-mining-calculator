@@ -1,0 +1,1191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+<title>XMR Monero Mining Calculator 2025 – Free Profitability Tool | CryptoMineCalc</title>
+<meta name="description" content="Free Monero (XMR) mining profitability calculator 2025. Calculate daily, weekly, monthly, and yearly XMR mining profits. Enter hashrate, power consumption, electricity cost and get instant results.">
+<meta name="keywords" content="XMR mining calculator, Monero mining profitability, XMR mining profit 2025, Monero hashrate calculator, crypto mining calculator, XMR profit per day, RandomX mining calculator, Monero mining earnings, free mining calculator, XMR calculator online">
+<meta name="robots" content="index, follow">
+<meta name="author" content="CryptoMineCalc">
+<meta property="og:title" content="XMR Monero Mining Calculator 2025 – Free Profitability Tool">
+<meta property="og:description" content="Calculate your Monero (XMR) mining profit instantly. Enter hashrate, power usage, and electricity cost to see daily, weekly, monthly & yearly earnings.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://cryptominecalc.com/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="XMR Monero Mining Calculator 2025">
+<meta name="twitter:description" content="Free Monero mining profitability calculator. Real-time XMR price. Instant profit estimates.">
+<link rel="canonical" href="https://cryptominecalc.com/xmr-calculator">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Structured Data for SEO -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "XMR Monero Mining Calculator",
+  "description": "Free Monero (XMR) mining profitability calculator. Calculate daily, weekly, monthly, and yearly profits based on hashrate, power consumption, and electricity cost.",
+  "url": "https://cryptominecalc.com/xmr-calculator",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+<style>
+:root {
+  --bg: #0a0b0f;
+  --bg2: #111318;
+  --bg3: #181b23;
+  --accent: #f97316;
+  --accent2: #fb923c;
+  --green: #22c55e;
+  --red: #ef4444;
+  --text: #f1f5f9;
+  --muted: #64748b;
+  --border: rgba(255,255,255,0.07);
+  --card: rgba(255,255,255,0.04);
+  --glow: rgba(249,115,22,0.15);
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+  --radius: 14px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── Background ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(249,115,22,0.12) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 40% at 90% 80%, rgba(249,115,22,0.06) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Topbar Ad Banner ─── */
+.ad-top {
+  background: linear-gradient(90deg, #1a1208, #1f1710, #1a1208);
+  border-bottom: 1px solid rgba(249,115,22,0.2);
+  padding: 8px 16px;
+  text-align: center;
+  font-size: 12px;
+  color: #94a3b8;
+  position: relative;
+  z-index: 10;
+}
+.ad-top a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+/* ─── Header ─── */
+header {
+  position: relative;
+  z-index: 5;
+  padding: 20px 24px 0;
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+}
+.logo-icon {
+  width: 40px; height: 40px;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20px;
+  box-shadow: 0 0 20px rgba(249,115,22,0.4);
+}
+.logo-text { font-size: 18px; font-weight: 800; color: var(--text); }
+.logo-text span { color: var(--accent); }
+
+.header-badge {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-size: 12px;
+  font-family: var(--mono);
+  color: var(--muted);
+  display: flex; align-items: center; gap: 6px;
+}
+.badge-dot {
+  width: 7px; height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;} 50%{opacity:0.4;} }
+
+/* ─── Hero ─── */
+.hero {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding: 40px 24px 24px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+.hero h1 {
+  font-size: clamp(28px, 5vw, 52px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+}
+.hero h1 .hl { color: var(--accent); }
+.hero p {
+  margin-top: 14px;
+  font-size: clamp(14px, 2vw, 17px);
+  color: var(--muted);
+  max-width: 560px;
+  margin-inline: auto;
+  margin-top: 14px;
+}
+
+.coin-tabs {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 24px;
+}
+.coin-tab {
+  padding: 7px 18px;
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--muted);
+  transition: all .25s;
+  font-family: var(--sans);
+  letter-spacing: 0.3px;
+}
+.coin-tab:hover { border-color: rgba(249,115,22,0.4); color: var(--text); }
+.coin-tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(249,115,22,0.4);
+}
+
+/* ─── Main Layout ─── */
+.main {
+  position: relative;
+  z-index: 5;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 16px 60px;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 20px;
+  margin-top: 24px;
+}
+@media (max-width: 760px) {
+  .calc-grid { grid-template-columns: 1fr; }
+}
+
+/* ─── Card ─── */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  backdrop-filter: blur(12px);
+}
+.card-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 20px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title::before {
+  content: '';
+  width: 3px; height: 14px;
+  background: var(--accent);
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ─── XMR Price Strip ─── */
+.price-strip {
+  background: linear-gradient(90deg, rgba(249,115,22,0.08), transparent);
+  border: 1px solid rgba(249,115,22,0.2);
+  border-radius: 10px;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.price-coin { display: flex; align-items: center; gap: 10px; }
+.xmr-logo {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, #f97316, #c2410c);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px;
+}
+.price-label { font-size: 12px; color: var(--muted); }
+.price-value { font-size: 22px; font-weight: 800; font-family: var(--mono); color: var(--text); }
+.price-change { font-size: 12px; font-family: var(--mono); }
+.price-change.up { color: var(--green); }
+.price-change.down { color: var(--red); }
+
+/* ─── Form ─── */
+.field { margin-bottom: 16px; }
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 7px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+.input-wrap {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(255,255,255,0.03);
+  overflow: hidden;
+  transition: border-color .2s;
+}
+.input-wrap:focus-within { border-color: rgba(249,115,22,0.5); box-shadow: 0 0 0 3px rgba(249,115,22,0.08); }
+.input-wrap input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 11px 14px;
+  color: var(--text);
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+}
+.input-wrap input::placeholder { color: var(--muted); }
+.input-unit {
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.05);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex; align-items: center;
+  border-left: 1px solid var(--border);
+  white-space: nowrap;
+}
+.input-unit select {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  appearance: none;
+  padding-right: 4px;
+}
+.input-unit select option { background: #1e2030; color: var(--text); }
+
+.calc-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  border: none;
+  border-radius: 10px;
+  color: #fff;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  margin-top: 8px;
+  letter-spacing: 0.5px;
+  transition: all .2s;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.3);
+  position: relative;
+  overflow: hidden;
+}
+.calc-btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  opacity: 0;
+  transition: opacity .2s;
+}
+.calc-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 24px rgba(249,115,22,0.45); }
+.calc-btn:hover::after { opacity: 1; }
+.calc-btn:active { transform: translateY(0); }
+
+/* ─── Summary Boxes ─── */
+.summary-boxes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.summary-box {
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  border: 1px solid transparent;
+}
+.summary-box.profit { background: rgba(34,197,94,0.08); border-color: rgba(34,197,94,0.2); }
+.summary-box.loss { background: rgba(239,68,68,0.08); border-color: rgba(239,68,68,0.2); }
+.summary-label { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 6px; }
+.summary-box.profit .summary-label { color: var(--green); }
+.summary-box.loss .summary-label { color: var(--red); }
+.summary-val { font-size: 28px; font-weight: 800; font-family: var(--mono); line-height: 1; }
+.summary-box.profit .summary-val { color: var(--green); }
+.summary-box.loss .summary-val { color: var(--red); }
+.summary-sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* ─── Results Table ─── */
+.results-table { width: 100%; border-collapse: separate; border-spacing: 0 6px; }
+.results-table thead th {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  padding: 4px 12px;
+  text-align: right;
+}
+.results-table thead th:first-child { text-align: left; }
+.results-row td {
+  padding: 12px 14px;
+  font-family: var(--mono);
+  font-size: 13px;
+  background: rgba(255,255,255,0.03);
+}
+.results-row td:first-child {
+  border-radius: 10px 0 0 10px;
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 700;
+}
+.results-row td:last-child { border-radius: 0 10px 10px 0; }
+.results-row td { text-align: right; color: var(--text); }
+.results-row td:first-child { text-align: left; }
+.period-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  font-family: var(--sans);
+}
+.p-day { background: rgba(249,115,22,0.15); color: var(--accent); }
+.p-week { background: rgba(59,130,246,0.15); color: #60a5fa; }
+.p-month { background: rgba(168,85,247,0.15); color: #c084fc; }
+.p-year { background: rgba(236,72,153,0.15); color: #f472b6; }
+.profit-cell { color: var(--green) !important; }
+.loss-cell { color: var(--red) !important; }
+
+/* ─── Ad Block ─── */
+.ad-block {
+  background: linear-gradient(135deg, rgba(249,115,22,0.06), rgba(249,115,22,0.02));
+  border: 1px dashed rgba(249,115,22,0.25);
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  margin: 20px 0;
+  position: relative;
+  overflow: hidden;
+}
+.ad-block::before {
+  content: '💰 SPONSORED';
+  position: absolute;
+  top: 8px; right: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: var(--muted);
+}
+.ad-cta-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #f97316, #ea580c);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 14px 32px;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(249,115,22,0.35);
+  transition: all .2s;
+  margin-top: 8px;
+  display: inline-block;
+}
+.ad-cta-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(249,115,22,0.5); }
+.ad-headline { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+.ad-sub { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+/* ─── Network Stats ─── */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+.stat-box {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+}
+.stat-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+.stat-val { font-size: 18px; font-weight: 700; font-family: var(--mono); color: var(--text); }
+.stat-note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+/* ─── SEO Content ─── */
+.seo-section {
+  position: relative;
+  z-index: 5;
+  max-width: 1100px;
+  margin: 0 auto 0;
+  padding: 40px 16px;
+}
+.seo-section h2 {
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 800;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+.seo-section h2 span { color: var(--accent); }
+.seo-section p { color: var(--muted); line-height: 1.8; margin-bottom: 14px; font-size: 15px; }
+.seo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+.seo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+.seo-card h3 { font-size: 15px; font-weight: 800; margin-bottom: 8px; color: var(--text); }
+.seo-card p { font-size: 13px; color: var(--muted); margin-bottom: 0; }
+
+.faq-list { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.faq-item {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.faq-q {
+  padding: 16px 20px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  user-select: none;
+}
+.faq-q::after { content: '+'; font-size: 20px; color: var(--accent); flex-shrink: 0; transition: transform .25s; }
+.faq-item.open .faq-q::after { transform: rotate(45deg); }
+.faq-a {
+  padding: 0 20px;
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .35s ease, padding .35s;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+.faq-item.open .faq-a { max-height: 300px; padding: 0 20px 16px; }
+
+/* ─── Footer ─── */
+footer {
+  position: relative;
+  z-index: 5;
+  border-top: 1px solid var(--border);
+  padding: 24px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+footer a { color: var(--accent); text-decoration: none; }
+
+/* ─── Tooltip ─── */
+.tooltip-wrap { position: relative; display: inline-flex; }
+.tooltip-icon {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  color: var(--muted);
+  font-size: 10px;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: help;
+  margin-left: 6px;
+}
+.tooltip-text {
+  position: absolute;
+  bottom: 120%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #1e2030;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--text);
+  white-space: nowrap;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .2s;
+}
+.tooltip-wrap:hover .tooltip-text { opacity: 1; }
+
+/* ─── Breakeven ─── */
+.breakeven-bar {
+  background: rgba(255,255,255,0.05);
+  border-radius: 6px;
+  height: 8px;
+  overflow: hidden;
+  margin-top: 8px;
+}
+.breakeven-fill {
+  height: 100%;
+  border-radius: 6px;
+  background: linear-gradient(90deg, var(--accent), #fb923c);
+  transition: width .5s ease;
+}
+
+/* ─── Animate ─── */
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+.animate { animation: fadeUp .4s ease both; }
+.d1 { animation-delay: .05s; }
+.d2 { animation-delay: .1s; }
+.d3 { animation-delay: .15s; }
+.d4 { animation-delay: .2s; }
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  .summary-boxes { grid-template-columns: 1fr 1fr; }
+  .results-table thead th:nth-child(3),
+  .results-table .results-row td:nth-child(3) { display: none; }
+  .price-strip { flex-direction: column; align-items: flex-start; gap: 8px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Top Ad Strip -->
+<div class="ad-top">
+  🚀 Maximize your crypto earnings &nbsp;|&nbsp; <a href="https://www.effectivecpmnetwork.com/beqm3fcrfv?key=9148ee609e9c4a9b3810ef07b56d99c8" target="_blank" rel="noopener">Start Mining Smarter Today →</a>
+</div>
+
+<!-- Header -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-icon">⛏</div>
+    <div class="logo-text">Crypto<span>Mine</span>Calc</div>
+  </a>
+  <div class="header-badge">
+    <span class="badge-dot"></span>
+    <span>Live XMR Data</span>
+  </div>
+</header>
+
+<!-- Hero -->
+<section class="hero">
+  <h1>Free <span class="hl">Monero (XMR)</span><br>Mining Calculator 2025</h1>
+  <p>Calculate your real-time XMR mining profit. Enter your hashrate, power usage, and electricity cost to instantly see daily, weekly, monthly &amp; yearly earnings.</p>
+
+  <div class="coin-tabs" role="tablist" aria-label="Cryptocurrency Selector">
+    <button class="coin-tab active" onclick="setCoin('XMR')" aria-selected="true">XMR</button>
+    <button class="coin-tab" onclick="setCoin('BTC')" aria-selected="false">BTC</button>
+    <button class="coin-tab" onclick="setCoin('ETH')" aria-selected="false">ETH</button>
+    <button class="coin-tab" onclick="setCoin('LTC')" aria-selected="false">LTC</button>
+    <button class="coin-tab" onclick="setCoin('DASH')" aria-selected="false">DASH</button>
+    <button class="coin-tab" onclick="setCoin('ZEC')" aria-selected="false">ZEC</button>
+    <button class="coin-tab" onclick="setCoin('KAS')" aria-selected="false">KAS</button>
+  </div>
+</section>
+
+<!-- Main Calculator -->
+<main class="main" role="main">
+  <div class="calc-grid">
+
+    <!-- LEFT: Inputs -->
+    <div>
+      <div class="card animate d1">
+        <div class="card-title">Mining Parameters</div>
+
+        <!-- XMR Price -->
+        <div class="price-strip">
+          <div class="price-coin">
+            <div class="xmr-logo" id="coinEmoji">⛏</div>
+            <div>
+              <div class="price-label"><span id="coinNameLabel">Monero</span> Price (USD)</div>
+              <div class="price-value" id="livePrice">$—</div>
+            </div>
+          </div>
+          <div>
+            <div class="price-change" id="priceChange">Loading…</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px;">24h change</div>
+          </div>
+        </div>
+
+        <!-- Hashrate -->
+        <div class="field">
+          <label>
+            Hashing Power
+            <span class="tooltip-wrap">
+              <span class="tooltip-icon">?</span>
+              <span class="tooltip-text">Your miner's hash rate per second</span>
+            </span>
+          </label>
+          <div class="input-wrap">
+            <input type="number" id="hashrate" value="100" min="0.001" step="any" inputmode="decimal" aria-label="Hashrate">
+            <div class="input-unit">
+              <select id="hashrateUnit" onchange="calculate()" aria-label="Hashrate Unit">
+                <option value="1">H/s</option>
+                <option value="1000" selected>KH/s</option>
+                <option value="1000000">MH/s</option>
+                <option value="1000000000">GH/s</option>
+                <option value="1000000000000">TH/s</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Power -->
+        <div class="field">
+          <label>Power Consumption
+            <span class="tooltip-wrap">
+              <span class="tooltip-icon">?</span>
+              <span class="tooltip-text">Total wattage drawn by your mining rig</span>
+            </span>
+          </label>
+          <div class="input-wrap">
+            <input type="number" id="power" value="1200" min="0" step="any" inputmode="decimal" aria-label="Power consumption">
+            <div class="input-unit">Watts</div>
+          </div>
+        </div>
+
+        <!-- Electricity Cost -->
+        <div class="field">
+          <label>Electricity Cost
+            <span class="tooltip-wrap">
+              <span class="tooltip-icon">?</span>
+              <span class="tooltip-text">Average global rate is $0.10–$0.15/kWh</span>
+            </span>
+          </label>
+          <div class="input-wrap">
+            <input type="number" id="electricity" value="0.12" min="0" step="0.001" inputmode="decimal" aria-label="Electricity cost per kWh">
+            <div class="input-unit">$/kWh</div>
+          </div>
+        </div>
+
+        <!-- Pool Fee -->
+        <div class="field">
+          <label>Pool Fee (%)</label>
+          <div class="input-wrap">
+            <input type="number" id="poolFee" value="1" min="0" max="100" step="0.1" inputmode="decimal" aria-label="Pool fee percentage">
+            <div class="input-unit">%</div>
+          </div>
+        </div>
+
+        <!-- Custom price override -->
+        <div class="field">
+          <label>Custom Coin Price (optional)</label>
+          <div class="input-wrap">
+            <input type="number" id="customPrice" placeholder="Auto (live price)" min="0" step="any" inputmode="decimal" aria-label="Custom coin price">
+            <div class="input-unit">USD</div>
+          </div>
+        </div>
+
+        <button class="calc-btn" onclick="calculate()" aria-label="Calculate Mining Profit">
+          ⚡ Calculate Profit
+        </button>
+      </div>
+
+      <!-- Ad Block left -->
+      <div class="ad-block animate d2" style="margin-top:16px;">
+        <div class="ad-headline">💸 Want Higher Returns?</div>
+        <div class="ad-sub">Explore the best crypto opportunities available right now.</div>
+        <a class="ad-cta-btn" href="https://www.effectivecpmnetwork.com/beqm3fcrfv?key=9148ee609e9c4a9b3810ef07b56d99c8" target="_blank" rel="noopener sponsored">
+          Discover Now →
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: Results -->
+    <div>
+      <!-- Summary -->
+      <div class="card animate d2" id="summaryCard">
+        <div class="card-title">Profit Summary</div>
+
+        <div class="summary-boxes">
+          <div class="summary-box loss" id="dayRatioBox">
+            <div class="summary-label">Profit Ratio/Day</div>
+            <div class="summary-val" id="dayRatio">—%</div>
+            <div class="summary-sub">Revenue vs Cost</div>
+          </div>
+          <div class="summary-box loss" id="monthProfitBox">
+            <div class="summary-label">Profit / Month</div>
+            <div class="summary-val" id="monthProfit">$—</div>
+            <div class="summary-sub">After power + fees</div>
+          </div>
+        </div>
+
+        <!-- Breakeven -->
+        <div style="margin-bottom:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:12px;color:var(--muted);font-weight:700;">Revenue vs. Cost ratio</span>
+            <span style="font-size:12px;font-family:var(--mono);color:var(--accent);" id="breakevenPct">0%</span>
+          </div>
+          <div class="breakeven-bar"><div class="breakeven-fill" id="breakevenFill" style="width:0%"></div></div>
+        </div>
+
+        <!-- Results Table -->
+        <div style="overflow-x:auto;">
+          <table class="results-table" aria-label="Mining profit breakdown">
+            <thead>
+              <tr>
+                <th>Period</th>
+                <th>Mined</th>
+                <th>Revenue</th>
+                <th>Power Cost</th>
+                <th>Profit</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr class="results-row">
+                <td colspan="5" style="text-align:center;color:var(--muted);padding:30px;font-size:14px;">
+                  ⛏ Enter parameters and click Calculate
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Network Stats -->
+      <div class="stats-row animate d3">
+        <div class="stat-box">
+          <div class="stat-label">Network Hashrate</div>
+          <div class="stat-val" id="netHash">—</div>
+          <div class="stat-note" id="coinAlgo">RandomX</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Block Reward</div>
+          <div class="stat-val" id="blockReward">—</div>
+          <div class="stat-note">XMR per block</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Difficulty</div>
+          <div class="stat-val" id="netDiff">—</div>
+          <div class="stat-note">Current</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Block Time</div>
+          <div class="stat-val" id="blockTime">~2 min</div>
+          <div class="stat-note" id="coinNote">Monero network</div>
+        </div>
+      </div>
+
+      <!-- Ad in results -->
+      <div class="ad-block animate d4" style="margin-top:16px;">
+        <div class="ad-headline">🔥 Boost Your Mining Income</div>
+        <div class="ad-sub">Join thousands of miners earning more every day with smarter strategies.</div>
+        <a class="ad-cta-btn" href="https://www.effectivecpmnetwork.com/beqm3fcrfv?key=9148ee609e9c4a9b3810ef07b56d99c8" target="_blank" rel="noopener sponsored">
+          Get Started Free →
+        </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- SEO Content Section -->
+<section class="seo-section" aria-label="About XMR Mining Calculator">
+  <h2>What is a <span>Monero (XMR) Mining Calculator</span>?</h2>
+  <p>A Monero mining calculator is a free online tool that helps you estimate the profitability of mining XMR (Monero) cryptocurrency. By entering your mining hardware's hashrate, power consumption, electricity cost per kilowatt-hour (kWh), and pool fee, the calculator instantly computes your expected daily, weekly, monthly, and yearly profits in both XMR and USD.</p>
+  <p>Our XMR mining profitability calculator uses real-time Monero price data and current network difficulty to give you the most accurate estimates possible. Whether you are a hobbyist miner running a CPU or a professional with a GPU mining farm, this tool helps you understand if your mining operation is profitable before investing.</p>
+
+  <div class="seo-grid">
+    <div class="seo-card">
+      <h3>⚡ How to Use This Calculator</h3>
+      <p>Enter your hash rate (in H/s, KH/s, or MH/s), your GPU or CPU power draw in watts, your local electricity rate in $/kWh, and your mining pool fee. Click "Calculate" to instantly see your Monero mining profit across all timeframes.</p>
+    </div>
+    <div class="seo-card">
+      <h3>🔒 Why Mine Monero (XMR)?</h3>
+      <p>Monero uses the RandomX algorithm, which is ASIC-resistant and designed to be CPU-friendly. This makes XMR one of the most accessible coins for everyday miners. Monero is also the leading privacy coin, with growing adoption worldwide.</p>
+    </div>
+    <div class="seo-card">
+      <h3>💡 Understanding Mining Profitability</h3>
+      <p>Profitability depends on the current XMR price, your hashrate, electricity cost, network difficulty, and pool fees. If your revenue exceeds your electricity costs, your mining operation is profitable. This calculator shows you the breakeven point in real time.</p>
+    </div>
+    <div class="seo-card">
+      <h3>🌍 Used in Every Country</h3>
+      <p>Electricity costs vary globally. Enter your exact cost per kWh to get country-specific results. The calculator supports any currency conversion reference and works for miners in India, USA, Europe, Africa, Asia, and South America.</p>
+    </div>
+  </div>
+
+  <div style="margin-top:40px;">
+    <h2>Frequently Asked Questions about <span>XMR Mining</span></h2>
+    <div class="faq-list" role="list">
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+          How is Monero mining profit calculated?
+        </div>
+        <div class="faq-a">
+          Monero mining profit is calculated by taking your share of the total block reward (based on your hashrate divided by the total network hashrate), multiplying by the XMR price, then subtracting your electricity cost (Power in kW × hours × $/kWh) and pool fee percentage. This gives your net profit per day, week, month, and year.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+          What hashrate do I need to profitably mine XMR?
+        </div>
+        <div class="faq-a">
+          Profitability depends on your electricity cost. With cheap electricity (under $0.05/kWh), even a modest CPU with 1–2 KH/s can be profitable. With average electricity ($0.10–0.15/kWh), you typically need 5–20 KH/s to break even. Use this calculator to find your exact breakeven point.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+          What algorithm does Monero use?
+        </div>
+        <div class="faq-a">
+          Monero uses the RandomX proof-of-work algorithm, which was specifically designed to be ASIC-resistant and optimal for general-purpose CPUs. This means you can mine XMR with any modern CPU, including AMD Ryzen, Intel Core processors, and even some ARM chips, without expensive specialized hardware.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+          Is Monero mining legal?
+        </div>
+        <div class="faq-a">
+          Monero mining is legal in most countries around the world. However, regulations vary by jurisdiction. Always check your local laws regarding cryptocurrency mining and taxation. In most regions, mining income is treated as taxable income. Consult a financial advisor for country-specific guidance.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+          How often does the XMR mining difficulty change?
+        </div>
+        <div class="faq-a">
+          Monero adjusts its mining difficulty with every block, approximately every 2 minutes. This keeps the block time consistent regardless of the total network hashrate. When more miners join the network, difficulty increases; when miners leave, it decreases.
+        </div>
+      </div>
+      <div class="faq-item" role="listitem">
+        <div class="faq-q" onclick="toggleFaq(this)" tabindex="0" role="button" aria-expanded="false">
+          What is the current Monero block reward?
+        </div>
+        <div class="faq-a">
+          Unlike Bitcoin, Monero has a "tail emission" — the block reward never drops to zero. After the initial emission phase, Monero settles into a constant tail emission of 0.6 XMR per block forever. This ensures miners are always incentivized to secure the network without relying solely on transaction fees.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom CTA Ad -->
+  <div class="ad-block" style="margin-top:40px; padding:32px 24px;">
+    <div class="ad-headline" style="font-size:22px;">💰 Ready to Maximize Your Crypto Earnings?</div>
+    <div class="ad-sub" style="font-size:15px; max-width:500px; margin:0 auto 16px;">
+      Discover top-rated opportunities in the crypto space. Join thousands of smart miners and investors growing their portfolio every day.
+    </div>
+    <a class="ad-cta-btn" style="font-size:17px;padding:16px 40px;" href="https://www.effectivecpmnetwork.com/beqm3fcrfv?key=9148ee609e9c4a9b3810ef07b56d99c8" target="_blank" rel="noopener sponsored">
+      🚀 Explore Opportunities →
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 CryptoMineCalc – Free XMR Monero Mining Calculator | <a href="#">Privacy Policy</a> | <a href="#">Disclaimer</a></p>
+  <p style="margin-top:8px;">Results are estimates only. Actual profits may vary based on network difficulty, XMR price, and hardware performance. Not financial advice.</p>
+  <p style="margin-top:8px;">Covers: <a href="#">Bitcoin mining calculator</a> · <a href="#">Ethereum mining calculator</a> · <a href="#">Litecoin mining calculator</a> · <a href="#">Monero mining profitability</a> · <a href="#">RandomX hashrate calculator</a></p>
+</footer>
+
+<script>
+// ─────────────────────────────────────────
+//  COIN DATA CONFIG
+// ─────────────────────────────────────────
+const COINS = {
+  XMR: { name:'Monero', symbol:'XMR', emoji:'⛏', algo:'RandomX', blockReward:0.6, blockTimeSec:120, netHashUnit:'GH/s', netHash:2.8e9, diff:310e9, cgId:'monero', fallback:390 },
+  BTC: { name:'Bitcoin', symbol:'BTC', emoji:'₿', algo:'SHA-256', blockReward:3.125, blockTimeSec:600, netHashUnit:'EH/s', netHash:6.5e20, diff:8.85e13, cgId:'bitcoin', fallback:68000 },
+  ETH: { name:'Ethereum', symbol:'ETH', emoji:'Ξ', algo:'ethash', blockReward:2, blockTimeSec:12, netHashUnit:'TH/s', netHash:1.1e15, diff:1.4e15, cgId:'ethereum', fallback:3500 },
+  LTC: { name:'Litecoin', symbol:'LTC', emoji:'Ł', algo:'Scrypt', blockReward:6.25, blockTimeSec:150, netHashUnit:'TH/s', netHash:800e12, diff:25e6, cgId:'litecoin', fallback:90 },
+  DASH: { name:'Dash', symbol:'DASH', emoji:'D', algo:'X11', blockReward:2.68, blockTimeSec:156, netHashUnit:'PH/s', netHash:5e15, diff:135e6, cgId:'dash', fallback:35 },
+  ZEC: { name:'Zcash', symbol:'ZEC', emoji:'Z', algo:'Equihash', blockReward:3.125, blockTimeSec:75, netHashUnit:'MSol/s', netHash:7.3e9, diff:42e6, cgId:'zcash', fallback:28 },
+  KAS: { name:'Kaspa', symbol:'KAS', emoji:'K', algo:'kHeavyHash', blockReward:146, blockTimeSec:1, netHashUnit:'PH/s', netHash:6.8e17, diff:1e15, cgId:'kaspa', fallback:0.13 }
+};
+
+let currentCoin = 'XMR';
+let livePrices = {};
+
+// ─────────────────────────────────────────
+//  FETCH LIVE PRICE
+// ─────────────────────────────────────────
+async function fetchPrice(coin) {
+  const c = COINS[coin];
+  if (!c) return;
+  try {
+    const r = await fetch(`https://api.coingecko.com/api/v3/simple/price?ids=${c.cgId}&vs_currencies=usd&include_24hr_change=true`, {signal: AbortSignal.timeout(5000)});
+    const d = await r.json();
+    const price = d[c.cgId]?.usd;
+    const change = d[c.cgId]?.usd_24h_change;
+    if (price) {
+      livePrices[coin] = { price, change };
+      updatePriceDisplay(coin);
+      calculate();
+    }
+  } catch(_) {
+    livePrices[coin] = { price: c.fallback, change: 0 };
+    updatePriceDisplay(coin);
+    calculate();
+  }
+}
+
+function updatePriceDisplay(coin) {
+  const data = livePrices[coin];
+  if (!data) return;
+  const { price, change } = data;
+  const c = COINS[coin];
+  document.getElementById('livePrice').textContent = `$${price.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:price<1?6:2})}`;
+  const chEl = document.getElementById('priceChange');
+  const sign = change >= 0 ? '+' : '';
+  chEl.textContent = `${sign}${change?.toFixed(2)}%`;
+  chEl.className = `price-change ${change >= 0 ? 'up' : 'down'}`;
+  document.getElementById('coinEmoji').textContent = c.emoji;
+  document.getElementById('coinNameLabel').textContent = c.name;
+}
+
+// ─────────────────────────────────────────
+//  SET COIN
+// ─────────────────────────────────────────
+function setCoin(coin) {
+  currentCoin = coin;
+  document.querySelectorAll('.coin-tab').forEach(t => {
+    t.classList.toggle('active', t.textContent === coin);
+    t.setAttribute('aria-selected', t.textContent === coin);
+  });
+
+  const c = COINS[coin];
+  // Update network stats
+  document.getElementById('coinAlgo').textContent = c.algo;
+  document.getElementById('coinNote').textContent = `${c.name} network`;
+  document.getElementById('blockReward').textContent = `${c.blockReward} ${c.symbol}`;
+
+  const bMin = Math.round(c.blockTimeSec / 60);
+  const bSec = c.blockTimeSec % 60;
+  document.getElementById('blockTime').textContent = bMin >= 1 ? `~${bMin} min` : `~${c.blockTimeSec}s`;
+
+  const nh = c.netHash;
+  let nhStr;
+  if (nh >= 1e18) nhStr = (nh/1e18).toFixed(2)+' EH/s';
+  else if (nh >= 1e15) nhStr = (nh/1e15).toFixed(2)+' PH/s';
+  else if (nh >= 1e12) nhStr = (nh/1e12).toFixed(2)+' TH/s';
+  else if (nh >= 1e9)  nhStr = (nh/1e9).toFixed(2)+' GH/s';
+  else if (nh >= 1e6)  nhStr = (nh/1e6).toFixed(2)+' MH/s';
+  else nhStr = nh+' H/s';
+  document.getElementById('netHash').textContent = nhStr;
+
+  const df = c.diff;
+  let dfStr;
+  if (df >= 1e15) dfStr = (df/1e15).toFixed(2)+'P';
+  else if (df >= 1e12) dfStr = (df/1e12).toFixed(2)+'T';
+  else if (df >= 1e9)  dfStr = (df/1e9).toFixed(2)+'G';
+  else if (df >= 1e6)  dfStr = (df/1e6).toFixed(2)+'M';
+  else dfStr = df.toFixed(0);
+  document.getElementById('netDiff').textContent = dfStr;
+
+  // Clear result
+  document.getElementById('livePrice').textContent = '$—';
+  document.getElementById('priceChange').textContent = 'Loading…';
+  document.getElementById('priceChange').className = 'price-change';
+  document.getElementById('coinEmoji').textContent = c.emoji;
+  document.getElementById('coinNameLabel').textContent = c.name;
+
+  if (livePrices[coin]) {
+    updatePriceDisplay(coin);
+    calculate();
+  } else {
+    fetchPrice(coin);
+  }
+}
+
+// ─────────────────────────────────────────
+//  CALCULATE
+// ─────────────────────────────────────────
+function calculate() {
+  const coin = COINS[currentCoin];
+  const hashrate = parseFloat(document.getElementById('hashrate').value) || 0;
+  const hashrateUnit = parseFloat(document.getElementById('hashrateUnit').value) || 1000;
+  const power = parseFloat(document.getElementById('power').value) || 0;
+  const electricity = parseFloat(document.getElementById('electricity').value) || 0;
+  const poolFee = parseFloat(document.getElementById('poolFee').value) || 0;
+  const customPrice = parseFloat(document.getElementById('customPrice').value) || 0;
+
+  const hsPerSec = hashrate * hashrateUnit;
+  const price = customPrice > 0 ? customPrice : (livePrices[currentCoin]?.price || coin.fallback);
+
+  // Coins mined per second = (hashrate / networkHashrate) * (blockReward / blockTime)
+  const coinsPerSec = (hsPerSec / coin.netHash) * (coin.blockReward / coin.blockTimeSec);
+  const coinsDay = coinsPerSec * 86400;
+  const coinsWeek = coinsDay * 7;
+  const coinsMonth = coinsDay * 30.44;
+  const coinsYear = coinsDay * 365;
+
+  // Revenue (before fee)
+  const revDay = coinsDay * price;
+  const revWeek = coinsWeek * price;
+  const revMonth = coinsMonth * price;
+  const revYear = coinsYear * price;
+
+  // Pool fee deduction
+  const feeMultiplier = 1 - poolFee / 100;
+  const netRevDay = revDay * feeMultiplier;
+  const netRevWeek = revWeek * feeMultiplier;
+  const netRevMonth = revMonth * feeMultiplier;
+  const netRevYear = revYear * feeMultiplier;
+
+  // Pool fees
+  const poolFeeDay = revDay * (poolFee/100);
+  const poolFeeWeek = revWeek * (poolFee/100);
+  const poolFeeMonth = revMonth * (poolFee/100);
+  const poolFeeYear = revYear * (poolFee/100);
+
+  // Power costs
+  const kWhDay = (power / 1000) * 24;
+  const powerCostDay = kWhDay * electricity;
+  const powerCostWeek = powerCostDay * 7;
+  const powerCostMonth = powerCostDay * 30.44;
+  const powerCostYear = powerCostDay * 365;
+
+  // Net profit
+  const profitDay = netRevDay - powerCostDay;
+  const profitWeek = netRevWeek - powerCostWeek;
+  const profitMonth = netRevMonth - powerCostMonth;
+  const profitYear = netRevYear - powerCostYear;
+
+  // Profit ratio per day (revenue vs cost)
+  const ratio = powerCostDay > 0 ? ((netRevDay - powerCostDay) / powerCostDay) * 100 : (netRevDay > 0 ? Infinity : 0);
+
+  // Update Summary
+  const ratioEl = document.getElementById('dayRatio');
+  const monthEl = document.getElementById('monthProfit');
+  const dayBox = document.getElementById('dayRatioBox');
+  const mBox = document.getElementById('monthProfitBox');
+
+  const isProfit = profitMonth >= 0;
+
+  ratioEl.textContent = isFinite(ratio) ? `${ratio >= 0 ? '+' : ''}${ratio.toFixed(1)}%` : '+∞%';
+  monthEl.textContent = `$${Math.abs(profitMonth).toFixed(2)}`;
+
+  dayBox.className = `summary-box ${isProfit ? 'profit' : 'loss'}`;
+  mBox.className = `summary-box ${isProfit ? 'profit' : 'loss'}`;
+  if (!isProfit) { monthEl.textContent = `-$${Math.abs(profitMonth).toFixed(2)}`; }
+
+  // Breakeven bar
+  const breakevenPct = powerCostDay > 0 ? Math.min((netRevDay / powerCostDay) * 100, 100) : 100;
+  document.getElementById('breakevenPct').textContent = `${breakevenPct.toFixed(0)}%`;
+  document.getElementById('breakevenFill').style.width = `${breakevenPct}%`;
+
+  // Table rows
+  const sym = currentCoin;
+  const rows = [
+    { period: 'Day', cls: 'p-day', coins: coinsDay, rev: netRevDay, power: powerCostDay, poolF: poolFeeDay, profit: profitDay },
+    { period: 'Week', cls: 'p-week', coins: coinsWeek, rev: netRevWeek, power: powerCostWeek, poolF: poolFeeWeek, profit: profitWeek },
+    { period: 'Month', cls: 'p-month', coins: coinsMonth, rev: netRevMonth, power: powerCostMonth, poolF: poolFeeMonth, profit: profitMonth },
+    { period: 'Year', cls: 'p-year', coins: coinsYear, rev: netRevYear, power: powerCostYear, poolF: poolFeeYear, profit: profitYear },
+  ];
+
+  const fmtCoin = (v) => v < 0.001 ? v.toFixed(8) : v < 1 ? v.toFixed(6) : v.toFixed(4);
+  const fmtUSD = (v) => `$${Math.abs(v).toFixed(2)}`;
+
+  document.getElementById('resultsBody').innerHTML = rows.map(r => `
+    <tr class="results-row">
+      <td><span class="period-badge ${r.cls}">${r.period}</span></td>
+      <td>${fmtCoin(r.coins)} ${sym}</td>
+      <td>$${r.rev.toFixed(2)}</td>
+      <td>$${r.power.toFixed(2)}</td>
+      <td class="${r.profit >= 0 ? 'profit-cell' : 'loss-cell'}">
+        ${r.profit >= 0 ? '+' : '-'}${fmtUSD(r.profit)}
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ─────────────────────────────────────────
+//  FAQ TOGGLE
+// ─────────────────────────────────────────
+function toggleFaq(el) {
+  const item = el.parentElement;
+  const isOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => {
+    i.classList.remove('open');
+    i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+  });
+  if (!isOpen) {
+    item.classList.add('open');
+    el.setAttribute('aria-expanded','true');
+  }
+}
+
+// Keyboard support for FAQs
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && e.target.classList.contains('faq-q')) toggleFaq(e.target);
+});
+
+// Auto-calc on input change
+['hashrate','power','electricity','poolFee','customPrice'].forEach(id => {
+  document.getElementById(id).addEventListener('input', calculate);
+});
+
+// ─────────────────────────────────────────
+//  INIT
+// ─────────────────────────────────────────
+setCoin('XMR');
+
+// Refresh price every 90 seconds
+setInterval(() => fetchPrice(currentCoin), 90000);
+</script>
+</body>
+</html>
